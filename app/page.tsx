@@ -25,7 +25,6 @@ async function Catalog({ searchParams }: { searchParams: SearchParams }) {
 export default function Home({ searchParams }: PageProps<"/">) {
   return (
     <div className="mx-auto flex w-full max-w-6xl flex-1 flex-col gap-6 px-4 py-8">
-      <h1 className="text-3xl font-semibold tracking-tight text-brand-yellow">TV Shows</h1>
       <SearchForm />
       <main className="flex-1">
         <Suspense fallback={<ShowGridSkeleton />}>

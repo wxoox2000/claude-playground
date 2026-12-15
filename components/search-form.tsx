@@ -57,11 +57,11 @@ export function SearchForm() {
         }}
         placeholder="Search by title"
         aria-label="Search shows by title"
-        className="duration-200 focus-visible:border-brand-yellow focus-visible:ring-brand-yellow/50"
+        className="duration-200 light:border-foreground focus-visible:border-brand-yellow focus-visible:ring-brand-yellow/50"
       />
       <Button
         type="submit"
-        className="border-brand-white duration-200 hover:bg-brand-yellow hover:text-brand-black active:bg-brand-yellow active:text-brand-black"
+        className="border-foreground duration-200 hover:bg-brand-yellow hover:text-brand-black active:bg-brand-yellow active:text-brand-black"
       >
         Search
       </Button>

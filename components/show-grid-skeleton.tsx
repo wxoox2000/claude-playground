@@ -8,7 +8,7 @@ export function ShowGridSkeleton() {
   return (
     <div className={GRID_CLASS_NAME} aria-busy="true" aria-label="Loading shows">
       {Array.from({ length: SKELETON_COUNT }, (_, index) => (
-        <Card key={index} className="border border-brand-white pt-0 ring-0">
+        <Card key={index} className="border border-foreground pt-0 ring-0">
           <Skeleton className="aspect-[210/295] w-full rounded-none" />
           <CardContent className="flex flex-col gap-2">
             <Skeleton className="h-5 w-3/4" />

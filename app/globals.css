@@ -3,6 +3,7 @@
 @import "shadcn/tailwind.css";
 
 @custom-variant dark (&:is(.dark *));
+@custom-variant light (&:where([data-theme="light"] *));
 
 @theme inline {
   --color-background: var(--background);
@@ -89,6 +90,33 @@
   --sidebar-accent-foreground: oklch(0.205 0 0);
   --sidebar-border: oklch(0.922 0 0);
   --sidebar-ring: oklch(0.708 0 0);
+}
+
+/* Light theme: swaps only the brand white and black (and the grays mixed from them). */
+[data-theme="light"] {
+  --background: var(--brand-white);
+  --foreground: var(--brand-black);
+  --card: var(--brand-white);
+  --card-foreground: var(--brand-black);
+  --muted: color-mix(in oklab, var(--brand-black) 12%, var(--brand-white));
+  --muted-foreground: color-mix(in oklab, var(--brand-black) 70%, var(--brand-white));
+}
+
+/*
+ * Theme switch: always light, on the always-black header. The thumb position is
+ * keyed on `data-theme` (set before paint) rather than on the switch's React
+ * state, so a reload in the light theme does not flash the dark position before
+ * hydration. Unlayered, so it overrides the shadcn Switch utilities.
+ */
+.theme-switch [data-slot="switch"] {
+  background-color: var(--brand-white);
+}
+.theme-switch [data-slot="switch-thumb"] {
+  background-color: var(--brand-black);
+  translate: calc(100% - 2px) 0;
+}
+[data-theme="light"] .theme-switch [data-slot="switch-thumb"] {
+  translate: 0 0;
 }
 
 .dark {

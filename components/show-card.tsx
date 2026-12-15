@@ -8,7 +8,7 @@ export function ShowCard({ show }: { show: Show }) {
   const rating = show.rating?.average;  const year = show.premiered?.slice(0, 4) ?? "";
 
   return (
-    <Card className="cursor-pointer border border-brand-white pt-0 ring-0 transition-shadow duration-200 hover:shadow-[0_2px_4px_0_color-mix(in_oklab,var(--brand-yellow)_50%,transparent)]">
+    <Card className="cursor-pointer border border-foreground pt-0 ring-0 transition-shadow duration-200 hover:shadow-[0_2px_4px_0_color-mix(in_oklab,var(--brand-yellow)_50%,transparent)]">
       <div className="relative aspect-[210/295] w-full bg-muted">
         {imageUrl ? (
           <Image
